@@ -1189,3 +1189,119 @@ button, select, input { min-height: 40px; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .confetti-piece { display: none; }
 }
+
+/* ============================================================
+   Kid layer (age 9): bigger type, bright solid colours, chunky
+   buttons, colour-coded sections, smiley reward after each game
+   ============================================================ */
+:root {
+  --bg: #fff9e8;
+  --primary: #2f6fed;
+  --primary-dark: #1f4fb8;
+  --primary-soft: #e6eeff;
+  --border: #e3d9bd;
+  --green: #22a85a;
+  --red: #e5483a;
+  --radius-lg: 20px;
+  --radius-md: 16px;
+}
+html { font-size: 17px; }
+body { font-size: 1.05rem; }
+h2 { font-size: 1.5rem; }
+
+/* Header */
+.topbar { border-bottom: 3px solid #ffd54a; }
+.brand-logo { background: #ffc933; color: #1f2937; border-radius: 14px; font-size: 17px; }
+.brand h1 { font-size: 1.3rem; font-weight: 800; color: var(--primary-dark); }
+.stat-pill { background: #fff3c4; border: 2px solid #ffd54a; color: #7a5200; font-size: 1.05rem; }
+.icon-btn { border: 2px solid var(--border); border-radius: 12px; font-size: .95rem; }
+.icon-btn.primary { background: var(--primary); border-color: var(--primary-dark); }
+
+/* Navigation: bigger chips with icons */
+.nav-tabs { border-bottom: none; gap: 8px; padding: 6px 16px 10px; }
+.nav-tab { border: 2px solid var(--border); border-radius: 999px; background: #fff; font-size: 1rem; padding: 9px 16px; color: var(--text); font-weight: 700; }
+.nav-tab:hover { background: #fff3c4; border-color: #ffd54a; }
+.nav-tab.active, .nav-tab.print-tab.active { background: var(--primary); color: #fff; border-color: var(--primary-dark); }
+.nav-tab.print-tab { background: #fff; color: var(--text); border-color: var(--border); }
+
+/* Home hero */
+.hero-banner { background: var(--primary); border-radius: 24px; padding: 28px 30px; }
+.hero-banner h2 { font-size: 2.1rem; font-weight: 800; }
+.hero-banner p { font-size: 1.1rem; }
+.hero-badge { background: #ffc933; color: #1f2937; border: none; font-weight: 800; font-size: .9rem; padding: 4px 14px; border-radius: 999px; }
+.exam-date-chip { background: #fff; color: var(--primary-dark); border: none; font-size: 1rem; font-weight: 800; padding: 8px 16px; border-radius: 12px; }
+.hero-progress-box { background: #fff; color: var(--text); border: none; border-radius: 18px; }
+.hero-progress-box .progress-bar-track { background: #e9eef9; height: 18px; }
+.progress-bar-fill { background: #22a85a; }
+
+/* Colour-coded game tiles */
+.game-tile { --tc: #2f6fed; background: #fff; border: 2px solid var(--border); border-top: 8px solid var(--tc); border-radius: 18px; padding: 18px 20px; }
+.game-tile:nth-child(8n+1) { --tc: #2f6fed; }
+.game-tile:nth-child(8n+2) { --tc: #14a3b8; }
+.game-tile:nth-child(8n+3) { --tc: #f59e0b; }
+.game-tile:nth-child(8n+4) { --tc: #e5483a; }
+.game-tile:nth-child(8n+5) { --tc: #22a85a; }
+.game-tile:nth-child(8n+6) { --tc: #8b5cf6; }
+.game-tile:nth-child(8n+7) { --tc: #ec6a1c; }
+.game-tile:nth-child(8n+8) { --tc: #d6336c; }
+.game-tile:hover { background: #fffdf5; border-color: var(--tc); transform: translateY(-3px); }
+.tile-label { color: #fff; background: var(--tc); display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: .82rem; align-self: flex-start; }
+.game-tile h3 { font-size: 1.3rem; font-weight: 800; }
+.game-tile p { font-size: 1rem; color: var(--text-muted); }
+.game-tile-footer { font-size: .98rem; color: var(--tc); font-weight: 800; }
+
+/* Chunky buttons */
+.btn { border-radius: 16px; font-size: 1.1rem; padding: 12px 22px; box-shadow: 0 4px 0 rgba(0,0,0,.18); }
+.btn:hover { opacity: 1; filter: brightness(1.05); transform: translateY(-1px); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.18); opacity: 1; }
+.btn-primary, .btn-teal { background: var(--primary); }
+.btn-success { background: var(--green); }
+.btn-amber { background: #ffc933; color: #1f2937; border: none; }
+.btn-soft { border: 2px solid #bcd0f5; }
+.btn-outline { border: 2px solid var(--border); box-shadow: 0 3px 0 var(--border); }
+
+/* Practice screens */
+.part-pill { font-size: .98rem; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--border); }
+.part-pill.active { background: var(--primary); border-color: var(--primary-dark); }
+.game-prompt-box { border: 3px solid #ffd54a; background: #fffdf2; border-radius: 22px; padding: 28px 20px; }
+.big-emoji-stage { font-size: 96px; }
+.option-btn { font-size: 1.35rem; min-height: 84px; border: 3px solid var(--border); border-radius: 18px; box-shadow: 0 4px 0 var(--border); }
+.option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); transform: translateY(-2px); }
+.option-btn.correct { background: #d9f7e5; border-color: var(--green); box-shadow: 0 4px 0 #8fdcad; }
+.option-btn.wrong { background: #ffe1dd; border-color: var(--red); box-shadow: 0 4px 0 #f4a8a0; }
+.bank-chip { font-size: 1.4rem; padding: 12px 26px; border: 3px solid var(--primary); color: var(--primary-dark); border-radius: 16px; box-shadow: 0 4px 0 #bcd0f5; }
+.bank-chip:hover:not(:disabled) { background: var(--primary); color: #fff; transform: translateY(-2px); }
+.sentence-display { font-size: 2rem; }
+.blank-slot { min-width: 140px; border-bottom: 4px dashed var(--primary); }
+.word-card { border: 2px solid var(--border); border-radius: 18px; padding: 18px; }
+.word-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+.word-card-emoji { font-size: 56px; }
+.word-card-en { font-size: 1.9rem; font-weight: 700; color: var(--primary-dark); }
+.word-card-he { font-size: 1.15rem; }
+.word-card-example { font-size: .95rem; }
+.mini-speak-btn { font-size: .95rem; min-height: 40px; padding: 6px 12px; border: 2px solid #bcd0f5; background: var(--primary-soft); }
+.mem-card { font-size: 1.3rem; height: 124px; border-radius: 16px; box-shadow: 0 4px 0 var(--primary-dark); }
+.qa-item { font-size: 1.15rem; border: 2px solid var(--border); border-radius: 14px; padding: 16px; }
+.reading-story-box { font-size: 1.4rem; line-height: 2; border: 3px solid #ffd54a; background: #fffdf2; }
+.feedback-banner { font-size: 1.15rem; border-radius: 14px; }
+.postcard-text { font-size: 1.3rem; }
+.writing-input { font-size: 1.2rem; min-height: 44px; }
+
+/* Smiley reward after every finished game */
+.smile-toast { position: fixed; left: 50%; bottom: 14vh; transform: translateX(-50%); z-index: 300; background: #fff; border: 4px solid #ffc933; border-radius: 28px; padding: 14px 34px 16px; text-align: center; box-shadow: 0 6px 0 rgba(0,0,0,.12); pointer-events: none; animation: smilePop 2.6s ease forwards; }
+.smile-face { font-size: 84px; line-height: 1.1; animation: smileBounce .6s ease 2; }
+.smile-text { font-size: 1.6rem; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
+@keyframes smilePop { 0% { opacity: 0; transform: translate(-50%, 30px) scale(.7); } 12% { opacity: 1; transform: translate(-50%, 0) scale(1.06); } 20% { transform: translate(-50%, 0) scale(1); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -10px) scale(1); } }
+@keyframes smileBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+@media (max-width: 640px) {
+  html { font-size: 16px; }
+  .hero-banner h2 { font-size: 1.6rem; }
+  .option-btn { min-height: 76px; }
+  .nav-tab { padding: 8px 13px; }
+  .smile-face { font-size: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .smile-toast { animation: none; }
+  .smile-face { animation: none; }
+}

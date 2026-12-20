@@ -12,16 +12,16 @@
   }
 
   const TABS = [
-    { id: 'home', label: 'בית', isPrint: false },
-    { id: 'flashcards', label: 'כרטיסיות', isPrint: false },
-    { id: 'picture', label: 'תמונה ומילה', isPrint: false },
-    { id: 'fill', label: 'השלמת משפטים', isPrint: false },
-    { id: 'qa', label: 'שאלות ותשובות', isPrint: false },
-    { id: 'listen', label: 'האזנה', isPrint: false },
-    { id: 'reading', label: 'הבנת הנקרא', isPrint: false },
-    { id: 'writing', label: 'על עצמי', isPrint: false },
-    { id: 'exam', label: 'מבחן דמה', isPrint: false },
-    { id: 'print', label: 'הדפסה', isPrint: true },
+    { id: 'home', label: '🏠 בית', isPrint: false },
+    { id: 'flashcards', label: '🃏 כרטיסיות', isPrint: false },
+    { id: 'picture', label: '🖼️ תמונה ומילה', isPrint: false },
+    { id: 'fill', label: '🧩 השלמת משפטים', isPrint: false },
+    { id: 'qa', label: '💬 שאלות ותשובות', isPrint: false },
+    { id: 'listen', label: '🎧 האזנה', isPrint: false },
+    { id: 'reading', label: '📖 הבנת הנקרא', isPrint: false },
+    { id: 'writing', label: '✍️ על עצמי', isPrint: false },
+    { id: 'exam', label: '🎯 מבחן דמה', isPrint: false },
+    { id: 'print', label: '🖨️ הדפסה', isPrint: true },
   ];
 
   let currentUnitId = localStorage.getItem('english_hero_active_unit') || 'jet2-unit-1';
@@ -49,6 +49,7 @@
     },
 
     launchConfetti() {
+      this.showSmile();
       const colors = ['#4f46e5', '#06b6d4', '#f59e0b', '#22c55e', '#ec4899'];
       for (let i = 0; i < 36; i++) {
         const div = document.createElement('div');
@@ -60,6 +61,22 @@
         document.body.appendChild(div);
         setTimeout(() => div.remove(), 1700);
       }
+    },
+
+    // Shown after every finished game: big smiley + short cheer + little chirp
+    showSmile() {
+      const faces = ['😄', '😁', '🤩', '😎', '😃'];
+      const cheers = ['כל הכבוד!', 'יופי של עבודה!', 'אלוף!', 'מדהים!', 'אתה באשה!', 'וואו, מעולה!'];
+      const old = document.getElementById('smileToast');
+      if (old) old.remove();
+      const el = document.createElement('div');
+      el.id = 'smileToast';
+      el.className = 'smile-toast no-print';
+      el.setAttribute('role', 'status');
+      el.innerHTML = `<div class="smile-face">${faces[Math.floor(Math.random() * faces.length)]}</div><div class="smile-text">${cheers[Math.floor(Math.random() * cheers.length)]}</div>`;
+      document.body.appendChild(el);
+      window.AudioEngine.playSmile();
+      setTimeout(() => el.remove(), 2600);
     },
 
     renderUnitSelector() {
@@ -228,7 +245,7 @@
               <p>${esc(t.desc)}</p>
               <div class="game-tile-footer">
                 <span>${esc(t.stat)}</span>
-                <span>פתח ←</span>
+                <span>בוא נשחק ←</span>
               </div>
             </button>`
             )
