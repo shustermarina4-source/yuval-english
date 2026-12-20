@@ -1,0 +1,240 @@
+/* ============================================================
+   Print Center & @media print A4 Stylesheet
+   Clean, ink-friendly, teacher-grade printable worksheets!
+   ============================================================ */
+
+.print-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.print-type-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.print-sheet-preview {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 28px 32px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2.5px solid #1e293b;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  gap: 14px;
+}
+
+.sheet-header h2 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.sheet-meta-fields {
+  display: flex;
+  gap: 18px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.sheet-section {
+  margin-bottom: 24px;
+  break-inside: avoid;
+}
+
+.sheet-section-title {
+  background: #f1f5f9;
+  border-right: 5px solid #334155;
+  padding: 7px 12px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin: 0 0 12px;
+}
+
+.print-vocab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+
+.print-vocab-table th,
+.print-vocab-table td {
+  border: 1.5px solid #334155;
+  padding: 7px 10px;
+  text-align: center;
+}
+
+.print-vocab-table th {
+  background: #e2e8f0;
+  font-weight: 800;
+}
+
+.print-vocab-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.print-wordbank-box {
+  border: 2px solid #334155;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  direction: ltr;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.05rem;
+  background: #f8fafc;
+}
+
+.print-wordbank-box span {
+  display: inline-block;
+  margin: 3px 10px;
+}
+
+.print-pic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.print-pic-card {
+  border: 1.5px solid #475569;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+
+.print-pic-emoji {
+  font-size: 36px;
+  margin-bottom: 6px;
+}
+
+.print-write-line {
+  border-bottom: 1.5px dotted #334155;
+  height: 24px;
+  margin-top: 6px;
+}
+
+.print-sentence-list {
+  direction: ltr;
+  text-align: left;
+  padding-left: 22px;
+  font-size: 1.06rem;
+  line-height: 2.15;
+}
+
+.print-qa-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  direction: ltr;
+  text-align: left;
+}
+
+.print-qa-table td {
+  border: 1.5px solid #475569;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.98rem;
+}
+
+.print-qa-spacer {
+  border: none !important;
+  width: 48px;
+  text-align: center;
+}
+
+.print-reading-box {
+  direction: ltr;
+  text-align: left;
+  border: 1.5px solid #334155;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+
+.print-about-me-line {
+  direction: ltr;
+  text-align: left;
+  font-size: 1.12rem;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.print-about-me-blank {
+  flex: 1;
+  border-bottom: 1.8px solid #334155;
+  min-width: 130px;
+}
+
+.print-page-break {
+  page-break-before: always;
+  break-before: page;
+  margin-top: 24px;
+  border-top: 2px dashed #cbd5e1;
+  padding-top: 20px;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #fff !important;
+    background-image: none !important;
+    color: #000 !important;
+  }
+
+  .no-print,
+  .topbar,
+  .nav-tabs,
+  .print-controls-bar,
+  .print-type-pills,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  .main-wrap {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .card {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-sheet-preview {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .print-page-break {
+    border-top: none !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+}
