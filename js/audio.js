@@ -119,6 +119,13 @@
       playTone(640, 0.05, 'sine', 0.06, 0);
     },
 
+    // Small cheerful chirp that plays after the fanfare when a game is finished
+    playSmile() {
+      playTone(880, 0.09, 'square', 0.05, 0.55);
+      playTone(1174.7, 0.09, 'square', 0.05, 0.66);
+      playTone(1568, 0.18, 'square', 0.05, 0.77);
+    },
+
     playFanfare() {
       playTone(523.25, 0.12, 'triangle', 0.15, 0);
       playTone(659.25, 0.12, 'triangle', 0.15, 0.1);
