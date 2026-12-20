@@ -1325,6 +1325,62 @@
             });
           });
 
+        // 3 Reading Comprehension questions (1 MC + 1 True/False + 1 Fill-in-the-blank) from a random Unit passage
+        const passages = unit.readingPassages || [];
+        if (passages.length) {
+          const p = passages[Math.floor(Math.random() * passages.length)];
+          const storyBoxHtml = `
+            <div style="text-align:left;direction:ltr;background:#fffdf5;border:2px solid #fde68a;border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:1rem;line-height:1.65;" class="en-text">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <strong>${esc(p.title)}</strong>
+                <button class="mini-speak-btn" id="examListenBtn" type="button">🔊 הקרא קטע</button>
+              </div>
+              ${p.paragraphs.map((para) => `<p style="margin:0 0 6px;">${esc(para)}</p>`).join('')}
+            </div>
+          `;
+          const storySpeak = p.paragraphs.join(' ');
+          const mcQ = p.questions.find((q) => q.type === 'mc');
+          const tfQ = p.questions.find((q) => q.type === 'tf');
+          const fillQ = p.questions.find((q) => q.type === 'fill');
+
+          if (mcQ) {
+            qs.push({
+              kind: 'reading',
+              badge: 'חלק 4: הבנת הנקרא (ברירתית)',
+              promptHtml: `${storyBoxHtml}<div class="en-text" style="font-size:1.25rem;font-weight:800;">${esc(mcQ.question)}</div>`,
+              options: mcQ.options.map((o, i) => ({ label: o, value: String(i), isEn: true })),
+              correct: String(mcQ.answerIndex),
+              speakText: storySpeak,
+              explain: mcQ.options[mcQ.answerIndex],
+            });
+          }
+          if (tfQ) {
+            qs.push({
+              kind: 'reading',
+              badge: 'חלק 4: הבנת הנקרא (נכון / לא נכון)',
+              promptHtml: `${storyBoxHtml}<div class="en-text" style="font-size:1.25rem;font-weight:800;">True or False: ${esc(tfQ.question)}</div>`,
+              options: [
+                { label: '✅ True (נכון)', value: 'true', isEn: false },
+                { label: '❌ False (לא נכון)', value: 'false', isEn: false },
+              ],
+              correct: tfQ.answer ? 'true' : 'false',
+              speakText: storySpeak,
+              explain: (tfQ.answer ? 'True' : 'False') + (tfQ.explanation ? ' — ' + tfQ.explanation : ''),
+            });
+          }
+          if (fillQ) {
+            qs.push({
+              kind: 'reading',
+              badge: 'חלק 4: הבנת הנקרא (השלמת מילה)',
+              promptHtml: `${storyBoxHtml}<div class="sentence-display en-text" style="font-size:1.35rem;">${esc(fillQ.before)} <span class="blank-slot">_____</span> ${esc(fillQ.after)}</div>`,
+              options: shuffle(fillQ.wordBank).map((w) => ({ label: w, value: w.toLowerCase(), isEn: true })),
+              correct: fillQ.answer.toLowerCase(),
+              speakText: storySpeak,
+              explain: `${fillQ.before} ${fillQ.answer} ${fillQ.after}`,
+            });
+          }
+        }
+
         examQs = qs;
         idx = 0;
         score = 0;
@@ -1346,9 +1402,13 @@
               <div style="font-size:2.4rem;font-weight:800;color:var(--primary);margin:8px 0;">${pct}%</div>
               <p style="font-size:1.15rem;font-weight:700;">ענית נכון על ${score} מתוך ${examQs.length} שאלות!</p>
               <p style="color:var(--text-muted);">${pct >= 85 ? 'אתה מוכן לגמרי למבחן! אלוף!' : 'עבודה נהדרת! תרגל עוד קצת בחלקים שבהם התבלבלת ותהיה 100% מוכן!'}</p>
-              <button class="btn btn-primary" id="retryMiniExam">עשה מבחן דמה חדש 🔄</button>
+              <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px;">
+                <button class="btn btn-primary" id="retryMiniExam">עשה מבחן דמה חדש 🔄</button>
+                <button class="btn btn-amber" id="goWritingAfterExam">✍️ השלם גם חלק 5: כתיבה – על עצמי</button>
+              </div>
             </div>`;
           container.querySelector('#retryMiniExam').addEventListener('click', buildExam);
+          container.querySelector('#goWritingAfterExam').addEventListener('click', () => app.openTab('writing'));
           return;
         }
 

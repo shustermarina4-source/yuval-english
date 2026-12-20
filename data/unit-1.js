@@ -115,7 +115,7 @@ window.registerUnit({
     { id: 'w60', en: 'happy', he: 'שמח', part: 5, page: 'p.69', emoji: '😄', hint: 'עם חיוך גדול', example: 'I am happy at school.' },
     { id: 'w61', en: 'learn', he: 'ללמוד', part: 5, page: 'p.69', emoji: '🧠', hint: 'לרכוש ידע חדש', example: 'We learn new words in English.' },
     { id: 'w62', en: 'week', he: 'שבוע', part: 5, page: 'p.69', emoji: '🗓️', hint: '7 ימים', example: 'There are seven days in a week.' },
-    { id: 'w63', en: 'pet', he: 'חיית מחמד', part: 5, page: 'p.69', emoji: '🐶', hint: 'כלב, חתול או ציפור בבית', example: 'My pet is a small dog.' },
+    { id: 'w63', en: 'pet', he: 'חיית מחמד', part: 5, page: '', emoji: '🐶', hint: 'כלב, חתול או ציפור בבית', example: 'My pet is a small dog.' },
   ],
 
   // Exam Section 1b: Fill-in-the-blank sentences from a word bank
@@ -150,6 +150,45 @@ window.registerUnit({
     { id: 'fb28', part: 5, before: 'I am very', after: 'today!', answer: 'happy', options: ['happy', 'paper', 'chair', 'street'], heHint: 'אני מאוד שמח היום!' },
     { id: 'fb29', part: 5, before: 'We', after: 'English every week.', answer: 'learn', options: ['learn', 'fly', 'chair', 'town'], heHint: 'אנחנו לומדים אנגלית כל שבוע.' },
     { id: 'fb30', part: 5, before: 'I have a dog. He is my', after: '.', answer: 'pet', options: ['pet', 'board', 'week', 'grade'], heHint: 'יש לי כלב. הוא חיית המחמד שלי.' },
+    // Remaining 33 words so ALL 63 Unit 1 words are tested in Word Bank!
+    // Part 1 remaining: what, house, new, town, school
+    { id: 'fb31', part: 1, before: '', after: 'is your favorite food?', answer: 'What', options: ['What', 'Where', 'Thanks', 'Please'], heHint: 'מה האוכל האהוב עליך?' },
+    { id: 'fb32', part: 1, before: 'My family lives in a big', after: '.', answer: 'house', options: ['house', 'pencil', 'lesson', 'bird'], heHint: 'המשפחה שלי גרה בבית גדול.' },
+    { id: 'fb33', part: 1, before: 'I have a', after: 'notebook for English.', answer: 'new', options: ['new', 'old', 'happy', 'my'], heHint: 'יש לי מחברת חדשה לאנגלית.' },
+    { id: 'fb34', part: 1, before: 'We live in a small', after: '.', answer: 'town', options: ['town', 'chair', 'eraser', 'math'], heHint: 'אנחנו גרים בעיירה קטנה.' },
+    { id: 'fb35', part: 1, before: 'I meet my friends at', after: '.', answer: 'school', options: ['school', 'lunch', 'paper', 'age'], heHint: 'אני פוגש את החברים שלי בבית הספר.' },
+    // Part 2 remaining: year, sister, have, age, talk, fly, English, nice
+    { id: 'fb36', part: 2, before: 'This is a great', after: 'in grade four!', answer: 'year', options: ['year', 'chair', 'food', 'phone'], heHint: 'זו שנה נהדרת בכיתה ד׳!' },
+    { id: 'fb37', part: 2, before: 'My', after: 'is seven years old.', answer: 'sister', options: ['sister', 'street', 'board', 'book'], heHint: 'אחותי בת שבע.' },
+    { id: 'fb38', part: 2, before: 'I', after: 'a blue pencil and a book.', answer: 'have', options: ['have', 'fly', 'live', 'meet'], heHint: 'יש לי עיפרון כחול וספר.' },
+    { id: 'fb39', part: 2, before: 'My', after: 'is ten.', answer: 'age', options: ['age', 'art', 'day', 'pet'], heHint: 'הגיל שלי הוא עשר.' },
+    { id: 'fb40', part: 2, before: 'I like to', after: 'to my best friend.', answer: 'talk', options: ['talk', 'fly', 'write', 'need'], heHint: 'אני אוהב לדבר עם החבר הכי טוב שלי.' },
+    { id: 'fb41', part: 2, before: 'Look! The bird can', after: '!', answer: 'fly', options: ['fly', 'live', 'eat', 'learn'], heHint: 'תסתכל! הציפור יכולה לעוף!' },
+    { id: 'fb42', part: 2, before: 'We learn new words in', after: 'class.', answer: 'English', options: ['English', 'address', 'eraser', 'lunch'], heHint: 'אנחנו לומדים מילים חדשות בשיעור אנגלית.' },
+    { id: 'fb43', part: 2, before: 'Our teacher is very', after: '.', answer: 'nice', options: ['nice', 'paper', 'week', 'street'], heHint: 'המורה שלנו מאוד נחמדה.' },
+    // Part 3 remaining: don't, Let's go, paper, book, pencil, eraser, Thanks
+    { id: 'fb44', part: 3, before: 'I', after: 'have a pet bird.', answer: "don't", options: ["don't", 'want', 'need', 'see'], heHint: 'אין לי ציפור מחמד.' },
+    { id: 'fb45', part: 3, before: '', after: 'to the sports class!', answer: "Let's go", options: ["Let's go", 'Thanks', 'Please', 'Where'], heHint: 'בוא נלך לשיעור הספורט!' },
+    { id: 'fb46', part: 3, before: 'I draw on white', after: 'in art class.', answer: 'paper', options: ['paper', 'chair', 'town', 'brother'], heHint: 'אני מצייר על נייר לבן בשיעור אמנות.' },
+    { id: 'fb47', part: 3, before: 'Please open your English', after: '.', answer: 'book', options: ['book', 'lunch', 'bird', 'street'], heHint: 'בבקשה פתח את ספר האנגלית שלך.' },
+    { id: 'fb48', part: 3, before: 'I write my name with a', after: '.', answer: 'pencil', options: ['pencil', 'family', 'music', 'week'], heHint: 'אני כותב את השם שלי עם עיפרון.' },
+    { id: 'fb49', part: 3, before: 'Can I use your', after: ', please?', answer: 'eraser', options: ['eraser', 'house', 'teacher', 'sports'], heHint: 'אפשר להשתמש במחק שלך, בבקשה?' },
+    { id: 'fb50', part: 3, before: '', after: 'for the notebook, Dan!', answer: 'Thanks', options: ['Thanks', 'Where', 'What', 'Happy'], heHint: 'תודה על המחברת, דן!' },
+    // Part 4 remaining: your, number, street, see, me, please
+    { id: 'fb51', part: 4, before: 'What is', after: 'name?', answer: 'your', options: ['your', 'old', 'new', 'nice'], heHint: 'מה השם שלך?' },
+    { id: 'fb52', part: 4, before: 'My favorite', after: 'is seven.', answer: 'number', options: ['number', 'pencil', 'lunch', 'pupil'], heHint: 'המספר האהוב עליי הוא שבע.' },
+    { id: 'fb53', part: 4, before: 'My house is on Alon', after: '.', answer: 'street', options: ['street', 'eraser', 'lesson', 'food'], heHint: 'הבית שלי נמצא ברחוב אלון.' },
+    { id: 'fb54', part: 4, before: 'I can', after: 'a bird in the tree.', answer: 'see', options: ['see', 'fly', 'write', 'live'], heHint: 'אני יכול לראות ציפור על העץ.' },
+    { id: 'fb55', part: 4, before: 'Please sit next to', after: '!', answer: 'me', options: ['me', 'my', 'your', 'age'], heHint: 'בבקשה שב לידי!' },
+    { id: 'fb56', part: 4, before: 'Give me a pencil,', after: '.', answer: 'please', options: ['please', 'homework', 'address', 'computer'], heHint: 'תן לי עיפרון, בבקשה.' },
+    // Part 5 remaining: my, music, sports, class, computer, day, week
+    { id: 'fb57', part: 5, before: 'This is', after: 'family.', answer: 'my', options: ['my', 'me', 'old', 'new'], heHint: 'זאת המשפחה שלי.' },
+    { id: 'fb58', part: 5, before: 'We sing songs in', after: 'class.', answer: 'music', options: ['music', 'chair', 'paper', 'street'], heHint: 'אנחנו שרים שירים בשיעור מוזיקה.' },
+    { id: 'fb59', part: 5, before: 'We play ball in', after: 'class.', answer: 'sports', options: ['sports', 'eraser', 'address', 'lunch'], heHint: 'אנחנו משחקים בכדור בשיעור ספורט.' },
+    { id: 'fb60', part: 5, before: 'English is my favorite', after: '.', answer: 'class', options: ['class', 'phone', 'chair', 'bird'], heHint: 'אנגלית היא השיעור האהוב עליי.' },
+    { id: 'fb61', part: 5, before: 'I play an English game on the', after: '.', answer: 'computer', options: ['computer', 'brother', 'street', 'food'], heHint: 'אני משחק משחק באנגלית במחשב.' },
+    { id: 'fb62', part: 5, before: 'Friday is my favorite', after: '!', answer: 'day', options: ['day', 'pet', 'board', 'pencil'], heHint: 'יום שישי הוא היום האהוב עליי!' },
+    { id: 'fb63', part: 5, before: 'There are seven days in a', after: '.', answer: 'week', options: ['week', 'book', 'house', 'grade'], heHint: 'יש שבעה ימים בשבוע.' },
   ],
 
   // Exam Section 2: Matching Questions & Answers (Green workbook p.26, 36, 46, 56, 66; Yellow book p.20-21)

@@ -181,9 +181,9 @@
           tab: 'exam',
           icon: '🎯',
           bg: '#fee2e2',
-          tag: 'סימולציה!',
-          title: 'מבחן דמה קצר',
-          desc: '12 שאלות מעורבות מכל חלקי המבחן כדי להרגיש מוכנים ובטוחים ב-100%!',
+          tag: 'סימולציה מלאה!',
+          title: 'מבחן דמה (חלקים 1–4)',
+          desc: '15 שאלות מעורבות: אוצר מילים, השלמת משפטים, שאלות ותשובות, האזנה והבנת הנקרא!',
           stat: `מבחנים: ${window.ProgressStore.getSkillCount(unit.id, 'exam')}`,
         },
       ];
@@ -240,7 +240,7 @@
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
             <div>
               <h3 style="margin:0 0 4px;color:#9a3412;">🖨️ רוצים גם לתרגל על דף עם עיפרון?</h3>
-              <div style="color:#7c2d12;font-weight:600;">היכנסו למרכז ההדפסה להפקת דפי עבודה נקיים (מילון, תמונות, משפטים, שאלות ותשובות, הבנת הנקרא, כתיבה על עצמי או חבילת מבחן מלאה!).</div>
+              <div style="color:#7c2d12;font-weight:600;">היכנסו למרכז ההדפסה להפקת דפי עבודה נקיים (מילון, תמונות, משפטים, שאלות ותשובות, האזנה עם דף הקראה להורה, הבנת הנקרא, כתיבה על עצמי או חבילת מבחן מלאה!).</div>
             </div>
             <button class="btn btn-amber" id="homeOpenPrint">🖨️ פתח מרכז הדפסה</button>
           </div>

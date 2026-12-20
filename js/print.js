@@ -192,6 +192,99 @@
         `;
       };
 
+      const buildListeningBundle = () => {
+        const wordsPool = filterPart(unit.words);
+        const chosenWords = shuffle(wordsPool).slice(0, Math.min(8, wordsPool.length));
+        const wordRows = chosenWords.map((w) => {
+          const distractors = shuffle(unit.words.filter((x) => x.id !== w.id)).slice(0, 3);
+          return {
+            target: w,
+            options: shuffle([w, ...distractors]),
+          };
+        });
+
+        const sentsPool = filterPart(unit.listeningSentences || []);
+        const chosenSents = shuffle(sentsPool).slice(0, Math.min(5, sentsPool.length));
+        const sentRows = chosenSents.map((s) => ({
+          target: s,
+          options: shuffle([s.correctHe, ...s.distractors.slice(0, 2)]),
+        }));
+
+        const studentHtml = `
+          <div class="sheet-section">
+            <h3 class="sheet-section-title">3א. האזנה למילים: הקשיבו להורה/מורה והקיפו את המילה ששמעתם</h3>
+            ${wordRows
+              .map(
+                (row, i) => `
+              <div class="print-listen-row en-text">
+                <strong>${i + 1}.</strong>
+                ${row.options
+                  .map(
+                    (o) =>
+                      `<div class="print-listen-opt"><span style="font-size:1.15rem;">${o.emoji || ''}</span> ${esc(o.en)}</div>`
+                  )
+                  .join('')}
+              </div>`
+              )
+              .join('')}
+          </div>
+          ${
+            sentRows.length
+              ? `<div class="sheet-section">
+                  <h3 class="sheet-section-title">3ב. האזנה למשפטים: הקשיבו למשפט באנגלית והקיפו את המשמעות הנכונה בעברית</h3>
+                  ${sentRows
+                    .map(
+                      (row, i) => `
+                    <div class="print-listen-sent-box">
+                      <div style="font-weight:800;margin-bottom:5px;">משפט ${i + 1}:</div>
+                      <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:0.95rem;">
+                        ${row.options.map((opt, oi) => `<span>${['א)', 'ב)', 'ג)'][oi]} ${esc(opt)}</span>`).join('')}
+                      </div>
+                    </div>`
+                    )
+                    .join('')}
+                </div>`
+              : ''
+          }
+        `;
+
+        const parentKeyHtml = `
+          <div class="sheet-section print-parent-key">
+            <h3 class="sheet-section-title" style="background:#e2e8f0;">✂️ דף הקראה להורה / מורה (מפתח תשובות – אל תראו לתלמיד!)</h3>
+            <p style="margin:0 0 10px;font-size:0.9rem;color:#334155;">
+              הוראות להורה: הקריאו כל מילה וכל משפט פעמיים לאט וברור באנגלית, והתלמיד מקיף את התשובה בדף שלו.
+            </p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+              <div>
+                <strong>חלק 3א – מילים להקראה:</strong>
+                <ol class="en-text" style="margin:6px 0;padding-left:20px;line-height:1.75;">
+                  ${wordRows
+                    .map((r) => `<li><strong>${esc(r.target.en)}</strong> <span style="font-family:Rubik,sans-serif;color:#475569;">(${esc(r.target.he)})</span></li>`)
+                    .join('')}
+                </ol>
+              </div>
+              <div>
+                ${
+                  sentRows.length
+                    ? `<strong>חלק 3ב – משפטים להקראה:</strong>
+                       <ol class="en-text" style="margin:6px 0;padding-left:20px;line-height:1.75;">
+                         ${sentRows
+                           .map(
+                             (r) =>
+                               `<li><strong>${esc(r.target.text)}</strong><br/><span style="font-family:Rubik,sans-serif;font-size:0.86rem;color:#334155;">תשובה: ${esc(r.target.correctHe)}</span></li>`
+                           )
+                           .join('')}
+                       </ol>`
+                    : ''
+                }
+              </div>
+            </div>
+          </div>
+        `;
+
+        return { studentHtml, parentKeyHtml };
+      };
+
       const buildWritingSection = () => {
         const tpl = unit.writingTemplate;
         if (!tpl) return '';
@@ -229,19 +322,31 @@
           previewHtml = renderHeader('דף תרגול: אוצר מילים והשלמת משפטים') + buildPictureAndFillSection();
         } else if (sheetType === 'qa') {
           previewHtml = renderHeader('דף תרגול: התאמת שאלות ותשובות') + buildQASection();
+        } else if (sheetType === 'listening') {
+          const listen = buildListeningBundle();
+          previewHtml =
+            renderHeader('דף תרגול: האזנה (חלק 3 במבחן)') +
+            listen.studentHtml +
+            `<div class="print-page-break"></div>` +
+            listen.parentKeyHtml;
         } else if (sheetType === 'reading') {
           previewHtml = renderHeader('דף תרגול: הבנת הנקרא') + buildReadingSection();
         } else if (sheetType === 'writing') {
           previewHtml = renderHeader('דף תרגול כתיבה: All About Me') + buildWritingSection();
         } else if (sheetType === 'fullpack') {
+          const listen = buildListeningBundle();
           previewHtml =
-            renderHeader('חבילת הכנה מלאה למבחן') +
+            renderHeader('חבילת הכנה מלאה למבחן (כל 5 החלקים)') +
             buildPictureAndFillSection() +
             `<div class="print-page-break"></div>` +
             buildQASection() +
+            listen.studentHtml +
+            `<div class="print-page-break"></div>` +
             buildReadingSection() +
             `<div class="print-page-break"></div>` +
-            buildWritingSection();
+            buildWritingSection() +
+            `<div class="print-page-break"></div>` +
+            listen.parentKeyHtml;
         }
 
         container.innerHTML = `
@@ -262,6 +367,7 @@
                 <button class="part-pill ${sheetType === 'vocab' ? 'active' : ''}" data-ptype="vocab">📚 רשימת מילים / הכתבה</button>
                 <button class="part-pill ${sheetType === 'mixed' ? 'active' : ''}" data-ptype="mixed">🖼️ תמונות + השלמת משפטים</button>
                 <button class="part-pill ${sheetType === 'qa' ? 'active' : ''}" data-ptype="qa">💬 שאלות ותשובות</button>
+                <button class="part-pill ${sheetType === 'listening' ? 'active' : ''}" data-ptype="listening">🎧 האזנה (ילד + דף להורה)</button>
                 <button class="part-pill ${sheetType === 'reading' ? 'active' : ''}" data-ptype="reading">📖 הבנת הנקרא</button>
                 <button class="part-pill ${sheetType === 'writing' ? 'active' : ''}" data-ptype="writing">✍️ כתיבה – על עצמי</button>
                 <button class="part-pill ${sheetType === 'fullpack' ? 'active' : ''}" data-ptype="fullpack">📦 חבילת חזרה מלאה למבחן!</button>
@@ -281,7 +387,7 @@
                     : ''
                 }
                 ${
-                  (sheetType === 'vocab' || sheetType === 'mixed' || sheetType === 'qa') && unit.parts && unit.parts.length
+                  (sheetType === 'vocab' || sheetType === 'mixed' || sheetType === 'qa' || sheetType === 'listening') && unit.parts && unit.parts.length
                     ? `<select id="printPartSel" style="border:2px solid var(--border);border-radius:12px;padding:7px 12px;font-family:inherit;font-weight:700;">
                         <option value="all" ${selectedPart === 'all' ? 'selected' : ''}>כל חלקי הפרק</option>
                         ${unit.parts.map((p) => `<option value="${p.id}" ${selectedPart === p.id ? 'selected' : ''}>${esc(p.name)} (${esc(p.pages)})</option>`).join('')}
