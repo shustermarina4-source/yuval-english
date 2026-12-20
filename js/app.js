@@ -12,16 +12,16 @@
   }
 
   const TABS = [
-    { id: 'home', label: '🏠 בית ומבחן', isPrint: false },
-    { id: 'flashcards', label: '🃏 כרטיסיות', isPrint: false },
-    { id: 'picture', label: '🖼️ תמונה ומילה', isPrint: false },
-    { id: 'fill', label: '🧩 השלמת משפטים', isPrint: false },
-    { id: 'qa', label: '💬 שאלות ותשובות', isPrint: false },
-    { id: 'listen', label: '🎧 האזנה', isPrint: false },
-    { id: 'reading', label: '📖 הבנת הנקרא', isPrint: false },
-    { id: 'writing', label: '✍️ על עצמי', isPrint: false },
-    { id: 'exam', label: '🎯 מבחן דמה', isPrint: false },
-    { id: 'print', label: '🖨️ להדפסה', isPrint: true },
+    { id: 'home', label: 'בית', isPrint: false },
+    { id: 'flashcards', label: 'כרטיסיות', isPrint: false },
+    { id: 'picture', label: 'תמונה ומילה', isPrint: false },
+    { id: 'fill', label: 'השלמת משפטים', isPrint: false },
+    { id: 'qa', label: 'שאלות ותשובות', isPrint: false },
+    { id: 'listen', label: 'האזנה', isPrint: false },
+    { id: 'reading', label: 'הבנת הנקרא', isPrint: false },
+    { id: 'writing', label: 'על עצמי', isPrint: false },
+    { id: 'exam', label: 'מבחן דמה', isPrint: false },
+    { id: 'print', label: 'הדפסה', isPrint: true },
   ];
 
   let currentUnitId = localStorage.getItem('english_hero_active_unit') || 'jet2-unit-1';
@@ -44,7 +44,7 @@
       const lvl = window.ProgressStore.getLevelInfo();
       const starEl = document.getElementById('hudStars');
       const lvlEl = document.getElementById('hudLevel');
-      if (starEl) starEl.textContent = `⭐ ${state.stars}`;
+      if (starEl) starEl.textContent = `★ ${state.stars}`;
       if (lvlEl) lvlEl.textContent = `${lvl.title} (${state.xp} XP)`;
     },
 
@@ -191,10 +191,10 @@
       container.innerHTML = `
         <div class="hero-banner">
           <div style="max-width:660px;">
-            <div style="display:inline-block;background:rgba(255,255,255,0.2);padding:4px 12px;border-radius:999px;font-weight:800;font-size:0.85rem;margin-bottom:8px;">
+            <div class="hero-badge">
               ${esc(unit.badge || 'מוכנים למבחן!')}
             </div>
-            <h2>${esc(unit.title)} – בוא נהיה אלופים באנגלית! 🚀</h2>
+            <h2>${esc(unit.title)}</h2>
             <p>${esc(unit.subtitle || '')}</p>
             ${
               unit.examInfo && unit.examInfo.dates
@@ -223,26 +223,25 @@
             .map(
               (t) => `
             <button class="game-tile" data-go-tab="${t.tab}">
-              <span class="exam-tag">${esc(t.tag)}</span>
-              <div class="game-tile-icon" style="background:${t.bg};">${t.icon}</div>
+              <span class="tile-label">${esc(t.tag)}</span>
               <h3>${esc(t.title)}</h3>
               <p>${esc(t.desc)}</p>
               <div class="game-tile-footer">
                 <span>${esc(t.stat)}</span>
-                <span>שחק עכשיו ⬅️</span>
+                <span>פתח ←</span>
               </div>
             </button>`
             )
             .join('')}
         </div>
 
-        <div class="card" style="background:linear-gradient(135deg,#fff7ed 0%,#ffffff 100%);border-color:#fed7aa;">
+        <div class="card print-promo">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
             <div>
-              <h3 style="margin:0 0 4px;color:#9a3412;">🖨️ רוצים גם לתרגל על דף עם עיפרון?</h3>
+              <h3 style="margin:0 0 4px;">רוצים לתרגל גם על נייר?</h3>
               <div style="color:#7c2d12;font-weight:600;">היכנסו למרכז ההדפסה להפקת דפי עבודה נקיים (מילון, תמונות, משפטים, שאלות ותשובות, האזנה עם דף הקראה להורה, הבנת הנקרא, כתיבה על עצמי או חבילת מבחן מלאה!).</div>
             </div>
-            <button class="btn btn-amber" id="homeOpenPrint">🖨️ פתח מרכז הדפסה</button>
+            <button class="btn btn-primary" id="homeOpenPrint">פתח מרכז הדפסה</button>
           </div>
         </div>
 
@@ -319,7 +318,7 @@
 
       const muteBtn = document.getElementById('muteToggleBtn');
       const syncMuteLabel = () => {
-        muteBtn.textContent = window.AudioEngine.isMuted() ? '🔇 צלילים כבויים' : '🔊 צלילים פעילים';
+        muteBtn.textContent = window.AudioEngine.isMuted() ? '🔇 שקט' : '🔊 צליל';
       };
       syncMuteLabel();
       muteBtn.addEventListener('click', () => {
