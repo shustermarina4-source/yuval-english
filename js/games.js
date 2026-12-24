@@ -279,7 +279,7 @@
                 if (memCards[a].wordId === memCards[b].wordId) {
                   matchedIds.add(memCards[a].wordId);
                   window.ProgressStore.markWordMastered(unit.id, memCards[a].wordId);
-                  window.ProgressStore.addReward({ stars: 1, xp: 8, unitId: unit.id, skill: 'picture' });
+                  window.ProgressStore.addReward({ stars: 1, xp: 8, unitId: unit.id, skill: 'picture', word: memCards[a].wordId });
                   window.AudioEngine.playCorrect();
                   flipped = [];
                   if (matchedIds.size === memCards.length / 2) {
@@ -394,7 +394,7 @@
               window.AudioEngine.playCorrect();
               setTimeout(() => window.AudioEngine.speak(q.en), 220);
               window.ProgressStore.markWordMastered(unit.id, q.id);
-              window.ProgressStore.addReward({ stars: 1, xp: 10, unitId: unit.id, skill: 'picture' });
+              window.ProgressStore.addReward({ stars: 1, xp: 10, unitId: unit.id, skill: 'picture', word: q.id });
               app.refreshStats();
               fb.innerHTML = `
                 <div class="feedback-banner ok">
@@ -404,7 +404,7 @@
             } else {
               btn.classList.add('wrong');
               window.AudioEngine.playWrong();
-              window.ProgressStore.resetStreak();
+              window.ProgressStore.recordMiss({ unitId: unit.id, skill: 'picture', word: q.id });
               setTimeout(() => window.AudioEngine.speak(q.en), 250);
               fb.innerHTML = `
                 <div class="feedback-banner err">
@@ -526,7 +526,7 @@
               score++;
               window.AudioEngine.playCorrect();
               setTimeout(() => window.AudioEngine.speak(fullSentence), 240);
-              window.ProgressStore.addReward({ stars: 1, xp: 12, unitId: unit.id, skill: 'fill' });
+              window.ProgressStore.addReward({ stars: 1, xp: 12, unitId: unit.id, skill: 'fill', word: item.answer });
               app.refreshStats();
               fb.innerHTML = `
                 <div class="feedback-banner ok">
@@ -538,7 +538,7 @@
                 </div>`;
             } else {
               window.AudioEngine.playWrong();
-              window.ProgressStore.resetStreak();
+              window.ProgressStore.recordMiss({ unitId: unit.id, skill: 'fill', word: item.answer });
               setTimeout(() => window.AudioEngine.speak(fullSentence), 260);
               fb.innerHTML = `
                 <div class="feedback-banner err">
@@ -701,7 +701,7 @@
               draw();
             } else {
               window.AudioEngine.playWrong();
-              window.ProgressStore.resetStreak();
+              window.ProgressStore.recordMiss({ unitId: unit.id, skill: 'qa' });
               el.classList.add('wrong-flash');
               setTimeout(() => el.classList.remove('wrong-flash'), 400);
             }
@@ -861,7 +861,7 @@
             if (isOk) {
               score++;
               window.AudioEngine.playCorrect();
-              window.ProgressStore.addReward({ stars: 1, xp: 12, unitId: unit.id, skill: 'listen' });
+              window.ProgressStore.addReward({ stars: 1, xp: 12, unitId: unit.id, skill: 'listen', word: subMode === 'words' ? cur.id : null });
               app.refreshStats();
               fb.innerHTML = `
                 <div class="feedback-banner ok">
@@ -871,7 +871,7 @@
             } else {
               btn.classList.add('wrong');
               window.AudioEngine.playWrong();
-              window.ProgressStore.resetStreak();
+              window.ProgressStore.recordMiss({ unitId: unit.id, skill: 'listen', word: subMode === 'words' ? cur.id : null });
               fb.innerHTML = `
                 <div class="feedback-banner err">
                   <span>התשובה הנכונה: <strong class="en-text">${esc(revealEn)}</strong></span>
@@ -1060,6 +1060,7 @@
             }
           } else {
             window.AudioEngine.playWrong();
+            window.ProgressStore.recordMiss({ unitId: unit.id, skill: 'reading' });
             fb.innerHTML = `<div class="feedback-banner err" style="margin-top:10px;padding:10px 14px;">❌ ${msg || 'נסה לשים לב למשפט בקטע!'}</div>`;
           }
         };

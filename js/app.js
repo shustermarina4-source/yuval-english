@@ -21,6 +21,7 @@
     { id: 'reading', label: '📖 הבנת הנקרא', isPrint: false },
     { id: 'writing', label: '✍️ על עצמי', isPrint: false },
     { id: 'exam', label: '🎯 מבחן דמה', isPrint: false },
+    { id: 'prizes', label: '🏆 הפרסים שלי', isPrint: false },
     { id: 'print', label: '🖨️ הדפסה', isPrint: true },
   ];
 
@@ -46,6 +47,7 @@
       const lvlEl = document.getElementById('hudLevel');
       if (starEl) starEl.textContent = `★ ${state.stars}`;
       if (lvlEl) lvlEl.textContent = `${lvl.title} (${state.xp} XP)`;
+      if (window.RewardsUI) window.RewardsUI.checkNew();
     },
 
     launchConfetti() {
@@ -122,6 +124,7 @@
       if (tabId === 'writing') return window.GameViews.renderWritingGame(root, unit, this);
       if (tabId === 'exam') return window.GameViews.renderMiniExam(root, unit, this);
       if (tabId === 'print') return window.PrintCenter.render(root, unit, opts);
+      if (tabId === 'prizes') return window.RewardsUI.renderPrizes(root, unit, this);
     },
 
     renderHome(container, unit) {
@@ -232,6 +235,7 @@
               <span>${pct}%</span>
             </div>
             <div style="margin-top:8px;font-size:0.86rem;opacity:0.95;">דרגה נוכחית: <strong>${esc(lvl.title)}</strong></div>
+            <button class="btn btn-amber" id="homeOpenWrapped" style="margin-top:12px;width:100%;">הסיכום שלי</button>
           </div>
         </div>
 
@@ -314,6 +318,8 @@
 
       const prBtn = container.querySelector('#homeOpenPrint');
       if (prBtn) prBtn.addEventListener('click', () => this.openTab('print'));
+      const wrBtn = container.querySelector('#homeOpenWrapped');
+      if (wrBtn) wrBtn.addEventListener('click', () => window.RewardsUI.openWrapped(this));
     },
 
     init() {
